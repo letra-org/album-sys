@@ -10,7 +10,13 @@ cp .env.example .env
 # then edit the .env file
 ```
 
-Then start up the server using this command.
+Download test images and inject metadata:
+
+```bash
+uv run python data/setup.py
+```
+
+Then start up the server:
 
 ```bash
 uv run uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
@@ -34,21 +40,15 @@ curl -X POST http://localhost:8000/api/v1/caption \
   -o output.json
 ```
 
-For example:
+Example:
 
 ```bash
-# cd to the root directory first
-cd album-sys
-
-# then run the following command
-curl -X POST http://localhost:8000/api/v1/caption \
-  -F "file=@data/test/injected/stop2_001.jpg" \
+curl -X POST http://localhost:8000/api/v1/caption `
+  -F "file=@data/injected/stop2_001.jpg" `
   -o output.json
 ```
 
-Then look for `output.json` in the current directory.
-
-Note: Replace the "\" (backslash) with "`" (backtick) on Windows machines.
+Note: Use backtick `` ` `` for line continuation on Windows PowerShell.
 
 ### Generate travel timeline
 
@@ -60,31 +60,21 @@ Receive a list of images and create a travel timeline.
 
 **Request:** Multipart form with multiple `files` fields.
 
-Same way, quick command to test the API:
-
 ```bash
 curl -X POST http://localhost:8000/api/v1/album `
-  -F "files=@data/test/injected/stop1_001.jpg" `
-  -F "files=@data/test/injected/stop1_002.jpg" `
-  -F "files=@data/test/injected/stop2_001.jpg" `
-  -F "files=@data/test/injected/stop3_001.jpg" `
-  -F "files=@data/test/injected/stop3_002.jpg" `
-  -F "files=@data/test/injected/stop3_003.jpg" `
+  -F "files=@data/injected/stop1_001.jpg" `
+  -F "files=@data/injected/stop1_002.jpg" `
+  -F "files=@data/injected/stop2_001.jpg" `
+  -F "files=@data/injected/stop3_001.jpg" `
+  -F "files=@data/injected/stop3_002.jpg" `
+  -F "files=@data/injected/stop3_003.jpg" `
   -o output.json
 ```
-
-### Test Data
-
-The test data is created using [inject_metadata.py](tests/inject_metadata.py).
-
-```bash
-uv run python tests/inject_metadata.py
-```
-
-Injected test data is saved to `data/test/injected/`.
 
 ## Output
 
 Visit `http://localhost:8000/docs` for interactive API docs.
 
 Or read the schema in [schemas.py](app/schemas.py).
+
+I did some sample runs, view the results in [out](out) directory.

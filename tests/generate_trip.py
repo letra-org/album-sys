@@ -8,7 +8,7 @@ Usage:
     uv run python tests/generate_trip.py
 
 Output:
-    ./data/test/trip0/
+    ./data/synthetic/
         ├── stop1_001.jpg  (Morning @ Notre Dame Cathedral)
         ├── stop1_002.jpg
         ├── stop1_003.jpg
@@ -28,7 +28,7 @@ from pathlib import Path
 import piexif
 from PIL import Image
 
-OUTPUT_DIR = Path("data/test/trip0")
+OUTPUT_DIR = Path("data/synthetic")
 
 
 @dataclass

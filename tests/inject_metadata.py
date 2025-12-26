@@ -7,8 +7,8 @@ to simulate a real user trip to Da Lat, Vietnam.
 Usage:
     uv run python tests/inject_metadata.py
 
-Input:  ./data/test/raw/
-Output: ./data/test/injected/
+Input:  ./data/raw/
+Output: ./data/injected/
 """
 
 from pathlib import Path
@@ -16,8 +16,8 @@ from pathlib import Path
 import piexif
 from PIL import Image
 
-SOURCE_DIR = Path("data/test/raw")
-OUTPUT_DIR = Path("data/test/injected")
+SOURCE_DIR = Path("data/raw")
+OUTPUT_DIR = Path("data/injected")
 
 TRIP_DATA = {
     "stop1_001.jpg": {
