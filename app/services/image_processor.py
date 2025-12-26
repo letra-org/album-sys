@@ -6,7 +6,7 @@ import exifread
 import pillow_heif
 from PIL import Image
 
-from app.config import ImageConfig
+from app.config import EARTH_RADIUS_KM, EXIF_DATETIME_FORMAT, ImageConfig
 from app.schemas import ImageMetadata, MomentGroup
 
 pillow_heif.register_heif_opener()
@@ -27,7 +27,7 @@ def standardize_image(file_bytes: bytes) -> bytes:
         img = img.convert("RGB")
 
     output = io.BytesIO()
-    img.save(output, format="JPEG", quality=90)
+    img.save(output, format="JPEG", quality=ImageConfig.JPEG_QUALITY_STANDARD)
     return output.getvalue()
 
 
@@ -50,7 +50,7 @@ def _parse_datetime(tag) -> datetime | None:
     if not tag:
         return None
     try:
-        return datetime.strptime(str(tag), "%Y:%m:%d %H:%M:%S")
+        return datetime.strptime(str(tag), EXIF_DATETIME_FORMAT)
     except ValueError:
         return None
 
@@ -85,8 +85,6 @@ def _convert_to_degrees(values: list) -> float:
 
 def haversine_distance(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
     """Calculate distance between two GPS coordinates in kilometers."""
-    earth_radius_km = 6371.0
-
     lat1_rad, lon1_rad = math.radians(lat1), math.radians(lon1)
     lat2_rad, lon2_rad = math.radians(lat2), math.radians(lon2)
 
@@ -99,7 +97,7 @@ def haversine_distance(lat1: float, lon1: float, lat2: float, lon2: float) -> fl
     )
     c = 2 * math.asin(math.sqrt(a))
 
-    return earth_radius_km * c
+    return EARTH_RADIUS_KM * c
 
 
 def cluster_images(
@@ -181,7 +179,7 @@ def resize_for_vision(image_bytes: bytes) -> bytes:
 
     output = io.BytesIO()
     img_format = img.format or "JPEG"
-    img.save(output, format=img_format, quality=85)
+    img.save(output, format=img_format, quality=ImageConfig.JPEG_QUALITY_VISION)
     return output.getvalue()
 
 

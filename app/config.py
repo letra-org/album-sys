@@ -1,16 +1,28 @@
-from enum import IntEnum
+from dataclasses import dataclass
 
 
-class ImageConfig(IntEnum):
-    MAX_WIDTH_PX = 1024
-    TIME_GAP_HOURS = 2
-    DISTANCE_GAP_KM = 1
-    LARGE_GROUP_THRESHOLD = 5
+@dataclass(frozen=True)
+class _ImageConfig:
+    MAX_WIDTH_PX: int = 1024
+    TIME_GAP_HOURS: int = 2
+    DISTANCE_GAP_KM: int = 1
+    LARGE_GROUP_THRESHOLD: int = 5
+    JPEG_QUALITY_STANDARD: int = 90
+    JPEG_QUALITY_VISION: int = 85
+    SYNTHETIC_IMAGE_SIZE: tuple[int, int] = (640, 480)
 
 
-class GeminiConfig:
-    MODEL = "gemini-2.5-flash-lite"
-    TEMPERATURE = 0.8
+@dataclass(frozen=True)
+class _GeminiConfig:
+    MODEL: str = "gemini-2.5-flash-lite"
+    TEMPERATURE: float = 0.8
+
+
+ImageConfig = _ImageConfig()
+GeminiConfig = _GeminiConfig()
+
+EXIF_DATETIME_FORMAT = "%Y:%m:%d %H:%M:%S"
+EARTH_RADIUS_KM = 6371.0
 
 
 CAPTION_SYSTEM_PROMPT = """

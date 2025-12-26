@@ -11,10 +11,14 @@ Input:  ./data/raw/
 Output: ./data/injected/
 """
 
+import sys
 from pathlib import Path
 
-import piexif
 from PIL import Image
+
+sys.path.insert(0, str(Path(__file__).parent.parent))
+
+from tests.exif_utils import create_exif_bytes
 
 SOURCE_DIR = Path("data/raw")
 OUTPUT_DIR = Path("data/injected")
@@ -53,58 +57,6 @@ TRIP_DATA = {
 }
 
 
-def to_deg(
-    decimal_value: float,
-) -> tuple[tuple[int, int], tuple[int, int], tuple[int, int]]:
-    """
-    Convert decimal degrees to EXIF-compatible rational DMS format.
-
-    Args:
-        decimal_value: Decimal degrees (e.g., 11.924843)
-
-    Returns:
-        Tuple of ((degrees, 1), (minutes, 1), (seconds * 100, 100))
-    """
-    decimal_value = abs(decimal_value)
-
-    degrees = int(decimal_value)
-    minutes_float = (decimal_value - degrees) * 60
-    minutes = int(minutes_float)
-    seconds = (minutes_float - minutes) * 60
-
-    seconds_scaled = int(seconds * 100)
-
-    return ((degrees, 1), (minutes, 1), (seconds_scaled, 100))
-
-
-def create_exif_dict(timestamp: str, latitude: float, longitude: float) -> dict:
-    """Create EXIF dictionary with datetime and GPS data."""
-    timestamp_bytes = timestamp.encode("ascii")
-
-    lat_ref = "N" if latitude >= 0 else "S"
-    lng_ref = "E" if longitude >= 0 else "W"
-
-    exif_dict = {
-        "0th": {
-            piexif.ImageIFD.DateTime: timestamp_bytes,
-        },
-        "Exif": {
-            piexif.ExifIFD.DateTimeOriginal: timestamp_bytes,
-            piexif.ExifIFD.DateTimeDigitized: timestamp_bytes,
-        },
-        "GPS": {
-            piexif.GPSIFD.GPSLatitudeRef: lat_ref.encode("ascii"),
-            piexif.GPSIFD.GPSLatitude: to_deg(latitude),
-            piexif.GPSIFD.GPSLongitudeRef: lng_ref.encode("ascii"),
-            piexif.GPSIFD.GPSLongitude: to_deg(longitude),
-        },
-        "1st": {},
-        "thumbnail": None,
-    }
-
-    return exif_dict
-
-
 def inject_metadata(source_path: Path, output_path: Path, metadata: dict) -> None:
     """Inject EXIF metadata into an image and save to output path."""
     img = Image.open(source_path)
@@ -112,12 +64,11 @@ def inject_metadata(source_path: Path, output_path: Path, metadata: dict) -> Non
     if img.mode != "RGB":
         img = img.convert("RGB")
 
-    exif_dict = create_exif_dict(
-        timestamp=metadata["time"],
+    exif_bytes = create_exif_bytes(
+        timestamp_str=metadata["time"],
         latitude=metadata["lat"],
         longitude=metadata["lng"],
     )
-    exif_bytes = piexif.dump(exif_dict)
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
     img.save(output_path, format="JPEG", exif=exif_bytes, quality=95)

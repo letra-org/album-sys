@@ -13,3 +13,4 @@ wheels/
 # Data
 data/injected/
 data/raw
+data/synthetic

@@ -2,7 +2,7 @@
 Download test images and inject metadata.
 
 Usage:
-    uv run python data/download_and_inject.py
+    uv run python data/setup.py
 """
 
 import subprocess
