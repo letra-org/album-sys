@@ -1,0 +1,24 @@
+{
+    "trip_title": "Hành trình khám phá Đà Lạt mộng mơ",
+    "overall_summary": "Một chuyến đi thật đáng nhớ, từ những khoảnh khắc bình minh huyền ảo trên biển mây đến sự nhộn nhịp của phố đêm Đà Lạt. Từng khoảnh khắc đều mang một vẻ đẹp riêng, đọng lại trong tim những dư âm khó quên.",
+    "timeline": [
+        {
+            "group_id": 1,
+            "time_of_day": "Sáng",
+            "location_guess": "Một điểm ngắm bình minh và biển mây trên đồi cao",
+            "story_caption": "Bình minh Đà Lạt luôn có một sức hút khó cưỡng. Tụi mình dậy thật sớm để đón những tia nắng đầu tiên, lạc giữa biển mây bồng bềnh, khung cảnh cứ như một bức tranh thủy mặc diễm lệ. Cảm giác thật thư thái và bình yên."
+        },
+        {
+            "group_id": 2,
+            "time_of_day": "Trưa",
+            "location_guess": "Ga Đà Lạt",
+            "story_caption": "Buổi trưa nắng dịu, tụi mình ghé thăm Ga Đà Lạt cổ kính. Từng toa tàu, đường ray nhuốm màu thời gian như kể lại những câu chuyện xưa cũ. Vừa đi dạo, vừa chụp những bức ảnh kỷ niệm, cảm giác như được quay ngược thời gian về những thập niên trước."
+        },
+        {
+            "group_id": 3,
+            "time_of_day": "Tối",
+            "location_guess": "Chợ đêm Đà Lạt",
+            "story_caption": "Khi màn đêm buông xuống, Đà Lạt lại khoác lên mình một vẻ đẹp lung linh, huyền ảo. Tụi mình dạo bước giữa chợ đêm nhộn nhịp, thưởng thức vô vàn món ăn hấp dẫn từ xiên que nướng thơm lừng, bánh tráng nướng giòn tan đến ly dâu lắc tươi rói mát lạnh. Không khí thật náo nhiệt và ấm áp."
+        }
+    ]
+}

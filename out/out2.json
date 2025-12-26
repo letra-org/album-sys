@@ -1,0 +1,24 @@
+{
+    "trip_title": "Đà Lạt - Nơi Bình Minh Chạm Mây, Chiều Tà Ngắm Phố Thị",
+    "overall_summary": "Chuyến đi Đà Lạt này đã mang đến những trải nghiệm thật sự đáng nhớ, từ khoảnh khắc bình minh huyền ảo trên biển mây bồng bềnh, đến những góc phố cổ kính và đêm cuối tuần sôi động. Mỗi khoảnh khắc đều đọng lại những cảm xúc ngọt ngào, khiến ta thêm yêu mảnh đất này.",
+    "timeline": [
+        {
+            "group_id": 1,
+            "time_of_day": "Sáng",
+            "location_guess": "Một đồi view biển mây ở Đà Lạt",
+            "story_caption": "Màn sương đêm dần tan, nhường chỗ cho ánh bình minh rực rỡ. Đứng giữa biển mây bồng bềnh, hít hà không khí trong lành, cảm giác thật sự thanh bình và diệu kỳ. Khung cảnh này như một bức tranh thủy mặc khổng lồ, khiến tâm hồn ta như được gột rửa mọi ưu phiền."
+        },
+        {
+            "group_id": 2,
+            "time_of_day": "Trưa",
+            "location_guess": "Ga Đà Lạt",
+            "story_caption": "Sau khi đắm mình trong cảnh sắc thiên nhiên tuyệt mỹ buổi sớm, tụi mình ghé thăm Ga Đà Lạt cổ kính. Nơi đây mang một vẻ đẹp trầm mặc, hoài cổ với những toa tàu và kiến trúc độc đáo. Từng bước chân trên đường ray, như đang ngược dòng thời gian, cảm nhận hơi thở của một Đà Lạt xưa cũ."
+        },
+        {
+            "group_id": 3,
+            "time_of_day": "Tối",
+            "location_guess": "Chợ đêm Đà Lạt",
+            "story_caption": "Buổi tối ở Đà Lạt thật sự nhộn nhịp và quyến rũ. Tụi mình hòa mình vào dòng người tản bộ, khám phá những món ăn vặt hấp dẫn. Từ những xiên nướng thơm lừng, bánh tráng nướng giòn tan đến ly dâu tây tươi mát, tất cả đều làm say lòng du khách. Ngắm nhìn thành phố lên đèn từ trên cao, thưởng thức một ly đồ uống mát lạnh, cảm giác thật tuyệt vời."
+        }
+    ]
+}

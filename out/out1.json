@@ -1,0 +1,24 @@
+{
+  "trip_title": "Hành trình Đà Lạt: Bình minh trên mây, hoài niệm ga cũ và phố đêm rực rỡ",
+  "overall_summary": "Một chuyến đi Đà Lạt đầy cảm xúc, từ khoảnh khắc choáng ngợp trước biển mây bồng bềnh lúc bình minh, đến sự hoài niệm khi dạo bước trên đường ray ga xe lửa cổ, và cuối cùng là sự náo nhiệt, ấm áp của phố đêm với vô vàn món ngon hấp dẫn. Đà Lạt luôn có cách khiến trái tim ta xao xuyến!",
+  "timeline": [
+    {
+      "group_id": 1,
+      "time_of_day": "Sáng",
+      "location_guess": "Đồi chè hoặc đỉnh núi có mây",
+      "story_caption": "Sáng sớm tinh mơ, khi Đà Lạt còn chìm trong giấc ngủ, tụi mình đã có mặt tại một nơi đẹp đến nao lòng. Đứng trên đỉnh đồi, ngắm nhìn biển mây trắng xóa bồng bềnh trôi lững lờ dưới chân, khung cảnh hùng vĩ và thơ mộng ấy thực sự khiến tâm hồn ta như được gột rửa. Hít hà không khí trong lành, cảm nhận ánh nắng ban mai đang dần ló rạng phía chân trời, một khởi đầu ngày mới thật tuyệt vời!"
+    },
+    {
+      "group_id": 2,
+      "time_of_day": "Trưa",
+      "location_guess": "Ga Đà Lạt",
+      "story_caption": "Sau khi 'sống ảo' thỏa thích với biển mây, tụi mình ghé thăm Ga Đà Lạt - một công trình kiến trúc cổ kính mang đậm dấu ấn thời gian. Bước đi trên những đường ray cũ kỹ, ngắm nhìn những toa tàu đã nhuốm màu thời gian, như lạc vào một thế giới khác, nơi quá khứ và hiện tại giao thoa. Cảm giác thật lạ, vừa hoài niệm, vừa thích thú khám phá."
+    },
+    {
+      "group_id": 3,
+      "time_of_day": "Tối",
+      "location_guess": "Chợ đêm Đà Lạt",
+      "story_caption": "Khi màn đêm buông xuống, Đà Lạt càng thêm lung linh và quyến rũ. Tụi mình hòa mình vào dòng người tấp nập tại chợ đêm, nơi có đủ thứ hấp dẫn từ đồ ăn đến đồ lưu niệm. Mùi thơm lừng của đồ nướng, tiếng rao mời rộn rã, tất cả tạo nên một không khí náo nhiệt và ấm áp. Vừa đi dạo, vừa thưởng thức những xiên que nướng thơm lừng, nhâm nhi ly dâu tây tươi rói ngọt lịm nhìn ngắm thành phố về đêm, còn gì tuyệt vời hơn thế!"
+    }
+  ]
+}
